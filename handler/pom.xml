@@ -132,5 +132,19 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
+
+  <build>
+    <plugins>
+      <!-- surefire 2.22.2's JUnit Platform provider silently ignores rerunFailingTestsCount; rerun support for
+           JUnit 5 landed in surefire 3.0.0-M4. The CI test commands pass -Dsurefire.rerunFailingTestsCount=2 to
+           absorb load-induced timing flakes on a 2-CPU runner (SSLEngineTest.writeAndVerifyReceived asserts a hard
+           writeAndFlush(...).await(10, TimeUnit.SECONDS), seen failing ReferenceCountedOpenSslEngineTest.testAlpn).
+           Scoped to this module: a global bump breaks JUnit discovery in resolver-dns. -->
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+      </plugin>
+    </plugins>
+  </build>
 </project>
 
